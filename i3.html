@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TreeScope | Prism Edition</title>
+<style>
+:root {
+    /* HIGH-ENERGY COLOR PALETTE */
+    --neon-pink: #ff007b;
+    --neon-purple: #8200ff;
+    --neon-cyan: #00e5ff;
+    --neon-green: #00ff95;
+    --neon-orange: #ff6a00;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+}
+
+/* === DYNAMIC MESH BACKGROUND === */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Outfit', 'Segoe UI', sans-serif; }
+
+body {
+    background-color: #ff007b;
+    background-image: 
+        radial-gradient(at 0% 0%, #ff007b 0px, transparent 50%),
+        radial-gradient(at 50% 0%, #8200ff 0px, transparent 50%),
+        radial-gradient(at 100% 0%, #00e5ff 0px, transparent 50%),
+        radial-gradient(at 0% 100%, #00ff95 0px, transparent 50%),
+        radial-gradient(at 50% 100%, #ff6a00 0px, transparent 50%),
+        radial-gradient(at 100% 100%, #8200ff 0px, transparent 50%);
+    background-size: 200% 200%;
+    animation: prismBg 12s ease infinite;
+    color: #121212;
+    height: 100vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+@keyframes prismBg {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+/* === HEADER === */
+header {
+    padding:15px;
+    text-align:center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    border-bottom: 2px solid #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size:2.2rem;
+    color: #fff;
+    letter-spacing:10px;
+    font-weight: 900;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* === MAIN GRID === */
+.main-container {
+    display:grid;
+    grid-template-columns:320px 1fr 320px;
+    gap:20px;
+    padding:20px;
+    flex:1;
+}
+
+/* === GLASS PANEL === */
+.panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    border-radius:35px;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    border: 2px solid rgba(255,255,255,0.5);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* === INPUT === */
+.input-area input {
+    width:100%;
+    padding:14px;
+    background: #fff;
+    border: 3px solid var(--neon-purple);
+    color: #000;
+    border-radius:18px;
+    margin-bottom:15px;
+    outline:none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* === RAINBOW BUTTONS === */
+button {
+    width:100%;
+    padding:13px;
+    margin:7px 0;
+    border-radius:16px;
+    border:none;
+    font-weight:900;
+    cursor:pointer;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform:uppercase;
+    color: #fff;
+    font-size:0.85rem;
+    letter-spacing: 1px;
+}
+
+.btn-blue { background: linear-gradient(135deg, var(--neon-cyan), #0072ff); color: #000; }
+.btn-purple { background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple)); }
+.btn-green { background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan)); color: #000; }
+
+button:hover { 
+    transform: translateY(-5px) rotate(1deg);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* === VISUALIZATION AREA === */
+.viz-area {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius:40px;
+    border: 5px solid #fff;
+    overflow:hidden;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+    position: relative; /* Added for complexity positioning */
+}
+
+/* === COMPLEXITY HUD === */
+.complexity-hud {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--neon-green);
+    padding: 15px;
+    border-radius: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    border: 2px solid var(--neon-green);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.complexity-hud div { margin-bottom: 5px; }
+.complexity-hud span { color: #fff; font-weight: bold; }
+
+/* === LOG BOX === */
+#logicBox {
+    background: #fff;
+    padding:18px;
+    border-radius:20px;
+    font-size:0.95rem;
+    font-weight: 700;
+    color: var(--neon-purple);
+    line-height:1.4;
+    margin-bottom:20px;
+    border-bottom: 8px solid var(--neon-orange);
+}
+
+/* === ALGORITHM BOX === */
+.formula-code {
+    font-family:'Courier New', monospace;
+    font-size:0.85rem;
+    color: #fff;
+    background: #1a1a1a;
+    padding:20px;
+    border-radius:20px;
+    border-top: 8px solid var(--neon-cyan);
+}
+
+/* === FOOTER === */
+.result-footer {
+    height:70px;
+    margin:0 20px 20px 20px;
+    background: #fff;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    padding:0 30px;
+    color: var(--neon-pink);
+    font-weight: 900;
+    font-size: 1.1rem;
+    border: 3px solid #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+#arrayOutput { color: var(--neon-purple); font-size: 1.4rem; margin-left: 15px; }
+</style>
+</head>
+<body>
+
+<header><h1>TREESCOPE</h1></header>
+
+<div class="main-container">
+
+<div class="panel">
+    <h3 style="color: var(--neon-purple); margin-bottom:10px; font-weight: 900;">OPERATIONS</h3>
+    <div class="input-area">
+        <input type="number" id="nodeValue" placeholder="VAL">
+        <button class="btn-blue" onclick="insertNode()">Insert Node</button>
+    </div>
+    <hr style="opacity:0.2;margin:15px 0; border: 1px solid #ccc;">
+    <button class="btn-purple" onclick="runTraverse('inorder')">Inorder</button>
+    <button class="btn-purple" onclick="runTraverse('preorder')">Preorder</button>
+    <button class="btn-purple" onclick="runTraverse('postorder')">Postorder</button>
+    <button class="btn-green" onclick="runView('left')">Left View</button>
+    <button class="btn-green" onclick="runView('right')">Right View</button>
+    <button style="background:#eee; color:#333; margin-top:auto;" onclick="location.reload()">System Reset</button>
+</div>
+
+<div class="viz-area" id="vizArea">
+    <div class="complexity-hud">
+        <div>TIME: <span id="timeComp">O(1)</span></div>
+        <div>SPACE: <span id="spaceComp">O(1)</span></div>
+    </div>
+    <canvas id="treeCanvas"></canvas>
+</div>
+
+<div class="panel">
+    <h3 style="color: var(--neon-pink); margin-bottom:10px; font-weight: 900;">EXECUTION LOG</h3>
+    <div id="logicBox">System standby. Awaiting data insertion.</div>
+
+    <h3 style="color: var(--neon-cyan); margin-bottom:10px; font-weight: 900; text-shadow: 0 0 1px #000;">ALGORITHM</h3>
+    <div class="formula-code" id="formulaBox">
+BST Property:
+For every node (n):
+n.left < n.val < n.right
+Time: O(h) | Space: O(h)
+    </div>
+</div>
+
+</div>
+
+<div class="result-footer">
+SEQUENCE BUFFER: &nbsp; <span id="arrayOutput">[]</span>
+</div>
+
+<script>
+// === ORIGINAL LOGIC 100% UNTOUCHED ===
+const canvas = document.getElementById('treeCanvas');
+const ctx = canvas.getContext('2d');
+const logicBox = document.getElementById('logicBox');
+const formulaBox = document.getElementById('formulaBox');
+const arrayOutput = document.getElementById('arrayOutput');
+const timeHUD = document.getElementById('timeComp');
+const spaceHUD = document.getElementById('spaceComp');
+
+const complexityMap = {
+    insert: { time: "O(h)", space: "O(h)" },
+    traverse: { time: "O(n)", space: "O(h)" },
+    view: { time: "O(n)", space: "O(n)" }
+};
+
+function updateHUD(type) {
+    timeHUD.innerText = complexityMap[type].time;
+    spaceHUD.innerText = complexityMap[type].space;
+}
+
+function resize() {
+    canvas.width = document.getElementById('vizArea').clientWidth;
+    canvas.height = document.getElementById('vizArea').clientHeight;
+}
+window.onresize = resize;
+resize();
+
+class Node {
+    constructor(val, x, y) {
+        this.val = val;
+        this.left = null;
+        this.right = null;
+        this.x = x;
+        this.y = y;
+        this.status = 'idle';
+    }
+}
+
+let root = null;
+
+function drawTree(node) {
+    if (!node) return;
+    if (node.left) {
+        drawLink(node.x,node.y,node.left.x,node.left.y,node.left.status==='active');
+        drawTree(node.left);
+    }
+    if (node.right) {
+        drawLink(node.x,node.y,node.right.x,node.right.y,node.right.status==='active');
+        drawTree(node.right);
+    }
+    
+    // Glowing Prism Nodes
+    ctx.shadowBlur = 25;
+    if(node.status === 'active') {
+        ctx.fillStyle = '#ff007b';
+        ctx.shadowColor = '#ff007b';
+    } else if(node.status === 'visited') {
+        ctx.fillStyle = '#00ff95';
+        ctx.shadowColor = '#00ff95';
+    } else {
+        ctx.fillStyle = '#8200ff';
+        ctx.shadowColor = '#8200ff';
+    }
+
+    ctx.beginPath();
+    ctx.arc(node.x,node.y,25,0,Math.PI*2);
+    ctx.fill();
+    
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle='#ffffff';
+    ctx.lineWidth=4;
+    ctx.stroke();
+    
+    ctx.fillStyle='#ffffff';
+    ctx.font='bold 14px sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText(node.val,node.x,node.y+5);
+}
+
+function drawLink(x1,y1,x2,y2,active){
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.strokeStyle=active?'#ff007b':'rgba(130, 0, 255, 0.2)';
+    ctx.lineWidth=active?6:3;
+    ctx.stroke();
+}
+
+async function insertNode(){
+    const val=parseInt(document.getElementById('nodeValue').value);
+    if(isNaN(val)) return;
+    updateHUD('insert');
+    arrayOutput.innerText='[]';
+    if(!root){
+        root=new Node(val,canvas.width/2,70);
+        logicBox.innerHTML=`Initialized <b>Root</b> with value ${val}.`;
+        formulaBox.innerText="if(root==null) root=new Node(val)";
+    } else {
+        await traceInsert(root,val,canvas.width/2,70,canvas.width/5);
+    }
+    resetTree(root);
+    update();
+    document.getElementById('nodeValue').value='';
+}
+
+async function traceInsert(node,val,x,y,spacing){
+    node.status='active';
+    update();
+    await new Promise(r=>setTimeout(r,1100));
+    if(val<node.val){
+        logicBox.innerHTML=`Comparing: <b>${val} < ${node.val}</b>. Moving <b>Left</b>.`;
+        formulaBox.innerText="if(val<node.val) insert(node.left,val)";
+        if(!node.left){
+            node.left=new Node(val,x-spacing,y+100);
+            node.left.status='visited';
+        } else{
+            node.status='idle';
+            await traceInsert(node.left,val,x-spacing,y+100,spacing/1.7);
+        }
+    }else{
+        logicBox.innerHTML=`Comparing: <b>${val} > ${node.val}</b>. Moving <b>Right</b>.`;
+        formulaBox.innerText="if(val>node.val) insert(node.right,val)";
+        if(!node.right){
+            node.right=new Node(val,x+spacing,y+100);
+            node.right.status='visited';
+        }else{
+            node.status='idle';
+            await traceInsert(node.right,val,x+spacing,y+100,spacing/1.7);
+        }
+    }
+}
+
+async function runTraverse(type){
+    resetTree(root);
+    updateHUD('traverse');
+    let res=[];
+    const forms={inorder:"Left -> Root -> Right",preorder:"Root -> Left -> Right",postorder:"Left -> Right -> Root"};
+    formulaBox.innerText=`Traversal: ${type.toUpperCase()}\nOrder: ${forms[type]}`;
+    async function walk(n){
+        if(!n) return;
+        if(type==='preorder') await mark(n);
+        await walk(n.left);
+        if(type==='inorder') await mark(n);
+        await walk(n.right);
+        if(type==='postorder') await mark(n);
+    }
+    async function mark(n){
+        n.status='active';
+        res.push(n.val);
+        arrayOutput.innerText=JSON.stringify(res);
+        logicBox.innerHTML=`Visiting node: <b>${n.val}</b>`;
+        update();
+        await new Promise(r=>setTimeout(r,800));
+        n.status='visited';
+    }
+    await walk(root);
+}
+
+async function runView(side){
+    resetTree(root);
+    updateHUD('view');
+    logicBox.innerHTML=`Scanning <b>${side.toUpperCase()} VIEW</b> nodes...`;
+    formulaBox.innerText=`Level-Order: ${side==='left'?'First':'Last'} node per depth.`;
+    let levels={};
+    function map(n,d){
+        if(!n) return;
+        if(side==='left'){
+            if(!(d in levels)) levels[d]=n;
+        }else{
+            levels[d]=n;
+        }
+        map(n.left,d+1);
+        map(n.right,d+1);
+    }
+    map(root,0);
+    let res=[];
+    for(let d in levels){
+        levels[d].status='active';
+        res.push(levels[d].val);
+        arrayOutput.innerText=JSON.stringify(res);
+        update();
+        await new Promise(r=>setTimeout(r,900));
+        levels[d].status='visited';
+    }
+    update();
+}
+
+function update(){ctx.clearRect(0,0,canvas.width,canvas.height);drawTree(root);}
+function resetTree(n){if(!n)return;n.status='idle';resetTree(n.left);resetTree(n.right);}
+</script>
+
+</body>
+</html>
